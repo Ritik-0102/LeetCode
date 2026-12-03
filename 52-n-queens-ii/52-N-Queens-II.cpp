@@ -29,9 +29,9 @@ public:
         return true;
     }
     
-    void helper(vector<vector<string>>& ans,int n,vector<string>& board , int row){
+    void helper(int& ans,int n,vector<string>& board , int row){
         if(row == n){
-            ans.push_back(board);
+            ans++;
             return;
         }
 
@@ -46,12 +46,12 @@ public:
     }
 
     int totalNQueens(int n) {
-        vector<vector<string>> ans;
+        int ans = 0;
 
         vector<string> board(n , string(n , '.'));
 
         helper(ans,n,board,0);
 
-        return ans.size();
+        return ans;
     }
 };

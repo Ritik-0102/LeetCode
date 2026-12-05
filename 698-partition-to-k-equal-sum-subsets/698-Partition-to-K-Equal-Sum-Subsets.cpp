@@ -27,6 +27,11 @@ public:
                 return true;
             }
             buckets[i] -= num;   // BackTrack
+
+            // If num failed in an empty bucket, it will fail in all remaining empty buckets
+            if (buckets[i] == 0) {
+                break;
+            }
         }
 
         return false;
@@ -44,6 +49,8 @@ public:
         }
 
         int target = sum / k;
+        sort(nums.begin(), nums.end(), greater<int>());
+
         if(nums[0] > target){
             return false;
         }

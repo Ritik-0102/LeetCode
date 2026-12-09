@@ -17,25 +17,13 @@ public:
         for(int i = 31 ; i >= 0 ; i--){
             int bit = (n >> i) & 1;
 
-            bool isZero = bit == 0 ? true : false;
-
-            if(isZero){
-                if(temp->zero == nullptr){
-                    temp->zero = new TrieNode();
-                    temp = temp->zero;
-                }
-                else{
-                    temp = temp->zero;
-                }
-            }
+            if (bit == 0){
+                if (temp->zero == nullptr) temp->zero = new TrieNode();
+                temp = temp->zero;
+            } 
             else{
-                if(temp->one == nullptr){
-                    temp->one = new TrieNode();
-                    temp = temp->one;
-                }
-                else{
-                    temp = temp->one;
-                }
+                if (temp->one == nullptr) temp->one = new TrieNode();
+                temp = temp->one;
             }
         }
     }
